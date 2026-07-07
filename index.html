@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>비움 체크리스트</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+
+:root{
+  --bg: #EEEDE8;
+  --bg-card: #FFFEFB;
+  --ink: #3E3A32;
+  --ink-soft: #9A9384;
+  --ink-faint: #C7C1B3;
+  --line: #E4DFD1;
+  --accent: #8B9C7E;
+  --accent-deep: #6E8264;
+  --accent-soft: #E6EBDF;
+  --gift-bg: #F7F4EB;
+  --paper-shadow:
+    0 1px 3px rgba(62,58,50,0.04),
+    0 8px 24px rgba(62,58,50,0.05);
+  --modal-shadow:
+    0 20px 60px rgba(62,58,50,0.18);
+  --radius: 20px;
+}
+
+*{
+  box-sizing: border-box;
+  font-family: 'Gowun Batang', serif;
+}
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--bg);
+  background-image:
+    radial-gradient(
+      circle at 15% 0%,
+      #F4F3EF 0%,
+      var(--bg) 55%
+    );
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open{
+  overflow: hidden;
+}
+
+button,
+input{
+  font-family: 'Gowun Batang', serif;
+}
+
+button{
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wrap{
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 56px 22px 90px;
+}
+
+header{
+  position: relative;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.eyebrow{
+  margin-bottom: 12px;
+  color: var(--accent-deep);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+h1{
+  margin: 0;
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.point-wrap{
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.point-card{
+  position: relative;
+  min-width: 72px;
+  padding: 7px 9px;
+  text-align: center;
+  background: var(--accent-soft);
+  border: 1px solid rgba(139,156,126,0.22);
+  border-radius: 11px;
+}
+
+.point-guide{
+  margin-top: 4px;
+  padding: 0 2px;
+  color: var(--ink-faint);
+  font-size: 8.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.point-reset-btn{
+  margin-top: 3px;
+  padding: 0 2px;
+  color: var(--ink-faint);
+  font-size: 8.5px;
+  line-height: 1.2;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.point-reset-btn:hover{
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.point-label{
+  color: var(--ink-soft);
+  font-size: 8.8px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.point-value{
+  margin-top: 2px;
+  color: var(--accent-deep);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.point-pop{
+  position: absolute;
+  top: 0;
+  right: 8px;
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0);
+}
+
+.point-pop.show{
+  animation: pointFloat 0.75s ease forwards;
+}
+
+@keyframes pointFloat{
+  0%{
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+  30%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+    transform: translateY(-24px) scale(1.03);
+  }
+}
+  30%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(1.05);
+  }
+}
+
+.today-bar{
+  margin: 18px 0 30px;
+  padding: 15px 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--paper-shadow);
+}
+
+.nav-btn{
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-btn:hover:not(:disabled){
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+
+.nav-btn:disabled{
+  opacity: 0.3;
+  cursor: default;
+}
+
+.date-center{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.date-label{
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+.date-main-row{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.date-inline-controls{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.date-move-btn{
+  padding: 6px 13px;
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.date-move-btn:hover{
+  background: var(--accent-soft);
+}
+
+.jump-today{
+  display: inline-block;
+}
+
+.jump-today button{
+  padding: 6px 9px;
+  color: var(--accent-deep);
+  font-size: 10.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+section.category{
+  margin-bottom: 34px;
+}
+
+.cat-head{
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+.cat-title{
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cat-desc{
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+
+.item-list{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-list-msg{
+  padding: 20px 18px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: var(--paper-shadow);
+}
+
+.item{
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 7px;
+  padding: 10px 15px 10px 18px;
+  overflow: hidden;
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: var(--paper-shadow);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.item.emptying{
+  animation: emptyCard 0.72s ease;
+}
+
+.item.emptying .item-text{
+  grid-column: 1 / 2;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.5;
+  word-break: break-word;
+  animation: emptyText 0.72s ease;
+}
+
+.item.emptying .empty-btn{
+  animation: emptyButton 0.72s ease;
+}
+
+@keyframes emptyCard{
+  0%{
+    transform: translateY(0) scale(1);
+    background: var(--bg-card);
+  }
+  42%{
+    transform: translateY(-1px) scale(0.988);
+    background: var(--accent-soft);
+  }
+  100%{
+    transform: translateY(0) scale(1);
+    background: var(--bg-card);
+  }
+}
+
+@keyframes emptyText{
+  0%{
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  45%{
+    opacity: 0.12;
+    transform: translateY(-11px);
+    filter: blur(2px);
+  }
+  70%{
+    opacity: 0;
+    transform: translateY(-15px);
+    filter: blur(3px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes emptyButton{
+  0%{
+    transform: scale(1);
+  }
+  35%{
+    transform: scale(0.94);
+  }
+  65%{
+    transform: scale(1.04);
+  }
+  100%{
+    transform: scale(1);
+  }
+}
+  35%{
+    transform: scale(0.985);
+    background: var(--accent-soft);
+  }
+  100%{
+    transform: scale(1);
+  }
+}
+
+.item-text{
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.5;
+  word-break: break-word;
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease,
+    color 0.35s ease;
+}
+
+.empty-btn{
+  position: relative;
+  flex-shrink: 0;
+  min-width: 72px;
+  padding: 9px 14px;
+  overflow: hidden;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--accent-deep);
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.empty-btn:active{
+  transform: scale(0.96);
+}
+
+.empty-btn:disabled{
+  opacity: 0.65;
+  cursor: default;
+}
+
+
+
+.empty-particle{
+  position: absolute;
+  z-index: 5;
+  width: 5px;
+  height: 5px;
+  pointer-events: none;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+  animation: particleScatter 0.72s ease-out forwards;
+}
+
+@keyframes particleScatter{
+  0%{
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      scale(0.7);
+  }
+  18%{
+    opacity: 0.75;
+  }
+  100%{
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(0.25);
+  }
+}
+
+.item.emptying::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      100deg,
+      transparent 15%,
+      rgba(255,255,255,0.62) 48%,
+      transparent 82%
+    );
+  transform: translateX(-120%);
+  animation: emptySweep 0.72s ease;
+}
+
+@keyframes emptySweep{
+  to{
+    transform: translateX(120%);
+  }
+}
+
+.undo-btn{
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--accent-deep);
+  font-size: 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.undo-btn:hover:not(:disabled){
+  background: var(--accent-soft);
+}
+
+.undo-btn:disabled{
+  opacity: 0.28;
+  cursor: default;
+}
+
+.item-count{
+  flex-shrink: 0;
+  min-width: 30px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  text-align: right;
+}
+
+
+
+.item-text{
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.empty-btn{
+  grid-column: 2 / 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.item-sub-actions{
+  grid-column: 2 / 3;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  justify-self: end;
+}
+
+.undo-btn,
+.item-count,
+.del-btn{
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.del-btn{
+  flex-shrink: 0;
+  padding: 2px 3px;
+  color: var(--ink-faint);
+  font-size: 14px;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.del-btn:hover{
+  opacity: 1;
+}
+
+.add-row{
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.add-row input{
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  color: var(--ink);
+  font-size: 13.5px;
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+
+.add-row input:focus{
+  border-color: var(--accent);
+}
+
+.add-row button{
+  flex-shrink: 0;
+  padding: 0 20px;
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.history-row{
+  margin-top: 10px;
+  text-align: right;
+}
+
+.history-btn{
+  padding: 5px 4px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.history-btn:hover{
+  color: var(--accent-deep);
+}
+
+/* 나를 위한 선물 */
+
+.gift-section{
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.gift-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.gift-title{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.gift-title-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--accent-deep);
+}
+
+.gift-title-icon svg{
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gift-add-btn{
+  padding: 8px 13px;
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gift-list{
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  transition: max-height 0.2s ease;
+}
+
+.gift-list.is-scrollable{
+  overflow-y: auto;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-faint) transparent;
+}
+
+.gift-list.is-scrollable::-webkit-scrollbar{
+  width: 6px;
+}
+
+.gift-list.is-scrollable::-webkit-scrollbar-track{
+  background: transparent;
+}
+
+.gift-list.is-scrollable::-webkit-scrollbar-thumb{
+  background: var(--ink-faint);
+  border-radius: 999px;
+}
+
+.gift-empty{
+  flex: 0 0 auto;
+  padding: 24px 18px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  text-align: center;
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: var(--paper-shadow);
+}
+
+.gift-item{
+  flex: 0 0 auto;
+  min-height: max-content;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 16px 16px 15px 18px;
+  background: var(--bg-card);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  box-shadow: var(--paper-shadow);
+}
+
+.gift-item.unlocked{
+  border-color: rgba(139,156,126,0.42);
+}
+
+.gift-item.claimed{
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(230,235,223,0.78), rgba(255,254,251,0.96));
+  border-color: rgba(110,130,100,0.38);
+}
+
+.gift-item.claimed::before{
+  content: "받은 선물";
+  position: absolute;
+  top: 12px;
+  right: -31px;
+  width: 112px;
+  padding: 4px 0;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: var(--accent-deep);
+  transform: rotate(38deg);
+  box-shadow: 0 2px 8px rgba(62,58,50,0.12);
+}
+
+.gift-item.claimed .gift-name{
+  padding-right: 52px;
+}
+
+.gift-claimed-date{
+  grid-column: 1 / -1;
+  margin-top: -1px;
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.gift-name{
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.gift-cost{
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gift-actions{
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.gift-claim-btn,
+.gift-delete-btn{
+  position: relative;
+  z-index: 2;
+  min-height: 36px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 9px;
+  cursor: pointer;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-claim-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8FA083 0%, #6E8264 100%);
+  border: 1px solid #6E8264;
+  box-shadow: 0 6px 16px rgba(110,130,100,0.16);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.gift-claim-btn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255,255,255,0.36) 48%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+}
+
+.gift-claim-btn.is-unlocked::after{
+  animation: giftShine 2.8s ease-in-out infinite;
+}
+
+.gift-claim-btn:hover,
+.gift-claim-btn:active{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(110,130,100,0.24);
+  filter: brightness(1.02);
+}
+
+.gift-claim-btn.is-locked{
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #B6C1AD 0%, #9DAB93 100%);
+  border-color: #9DAB93;
+  box-shadow: 0 5px 12px rgba(110,130,100,0.12);
+}
+
+.gift-claim-btn.is-claimed{
+  color: var(--accent-deep);
+  background: rgba(255,255,255,0.72);
+  border-color: rgba(110,130,100,0.3);
+  box-shadow: none;
+  cursor: default;
+}
+
+.gift-claim-btn.is-claimed:hover,
+.gift-claim-btn.is-claimed:active{
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.gift-btn-icon{
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-btn-icon svg{
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gift-btn-text{
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes giftShine{
+  0%{
+    transform: translateX(-130%);
+  }
+  55%{
+    transform: translateX(-130%);
+  }
+  100%{
+    transform: translateX(130%);
+  }
+}
+
+.gift-delete-btn{
+  color: var(--ink-soft);
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+}
+
+.gift-delete-btn:hover,
+.gift-delete-btn:active{
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.gift-claim-btn:disabled,
+.gift-delete-btn:disabled{
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+.empty-note{
+  margin-top: 44px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.action-message{
+  margin: 4px 0 2px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* 모달 */
+
+.modal-backdrop{
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(62,58,50,0.28);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.modal-backdrop.show{
+  display: flex;
+}
+
+.modal{
+  width: 100%;
+  max-width: 420px;
+  max-height: 82vh;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid rgba(228,223,209,0.9);
+  border-radius: 22px;
+  box-shadow: var(--modal-shadow);
+}
+
+.modal-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 14px;
+}
+
+.modal-title{
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.modal-close{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-body{
+  max-height: calc(82vh - 135px);
+  padding: 4px 20px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-desc{
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.date-input,
+.gift-input{
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-size: 14px;
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gift-input + .gift-input{
+  margin-top: 10px;
+}
+
+.date-input:focus,
+.gift-input:focus{
+  border-color: var(--accent);
+}
+
+.modal-actions{
+  display: flex;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.modal-actions button{
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.cancel-btn{
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.confirm-btn{
+  color: #FFFFFF;
+  font-weight: 700;
+  background: var(--accent-deep);
+  border: 1px solid var(--accent-deep);
+}
+
+.history-list{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-option{
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 12px 13px 14px;
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.history-option input{
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent-deep);
+}
+
+.history-option .history-text{
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.history-delete-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -4px;
+  padding: 0;
+  color: var(--ink-faint);
+  font-size: 15px;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.history-delete-btn:hover,
+.history-delete-btn:active{
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+
+.history-empty{
+  padding: 25px 12px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.selection-tools{
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.selection-tools button{
+  padding: 2px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 420px){
+  .item{
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 9px;
+    row-gap: 6px;
+  }
+
+  .item-text{
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  .empty-btn{
+    grid-column: 2 / 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .item-sub-actions{
+    grid-column: 2 / 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+
+  .today-bar{
+  margin: 18px 0 30px;
+  padding: 15px 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--paper-shadow);
+}
+
+  .nav-btn{
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+  .date-label{
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+  .date-move-btn{
+  padding: 6px 13px;
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  background: #FAF8F2;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+
+  .point-wrap{
+    top: -2px;
+    right: 0;
+  }
+
+  .point-card{
+    min-width: 66px;
+    padding: 6px 7px;
+  }
+
+  .point-guide{
+    margin-top: 3px;
+    font-size: 8px;
+  }
+
+  .point-reset-btn{
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .point-label{
+    font-size: 8px;
+  }
+
+  .point-value{
+    font-size: 14px;
+  }
+
+  h1{
+    font-size: 27px;
+  }
+
+
+  .add-row button{
+    padding: 0 16px;
+  }
+
+  .modal-backdrop{
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .modal{
+    max-height: 88vh;
+    border-radius: 22px 22px 16px 16px;
+  }
+
+  .modal-body{
+    max-height: calc(88vh - 135px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">EMPTYING PRACTICE</div>
+    <h1>오늘의 비움 연습</h1>
+
+    <div class="point-wrap">
+      <div class="point-card">
+        <div class="point-label">비움 포인트</div>
+        <div class="point-value">
+          <span id="totalPoints">0</span> P
+        </div>
+
+        <div class="point-pop" id="pointPop">+1 P</div>
+      </div>
+
+      <div class="point-guide">
+        비우기 1회 = 1P
+      </div>
+
+      <button
+        type="button"
+        class="point-reset-btn"
+        id="pointResetBtn"
+      >
+        초기화
+      </button>
+    </div>
+  </header>
+
+  <div class="today-bar">
+
+    <div class="date-center">
+
+      <div class="date-main-row">
+
+        <button
+          class="nav-btn"
+          id="prevDay"
+          title="이전 날"
+          type="button"
+        >
+          ‹
+        </button>
+
+        <div
+          class="date-label"
+          id="dateLabel"
+        >
+          -
+        </div>
+
+        <button
+          class="nav-btn"
+          id="nextDay"
+          title="다음 날"
+          type="button"
+        >
+          ›
+        </button>
+
+      </div>
+
+      <div class="date-inline-controls">
+        <button
+          type="button"
+          id="dateMoveBtn"
+          class="date-move-btn"
+        >
+          날짜 이동
+        </button>
+
+        <div
+          class="jump-today"
+          id="jumpToday"
+          style="display:none;"
+        >
+          <button
+            type="button"
+            id="jumpTodayBtn"
+          >
+            오늘로 돌아가기
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <section class="category">
+
+    <div class="cat-head">
+      <div class="cat-title">
+        마음 비움
+      </div>
+
+      <div class="cat-desc">
+              </div>
+    </div>
+
+    <div id="listWrap-mind"></div>
+
+    <div class="add-row">
+      <input
+        type="text"
+        id="input-mind"
+        placeholder="비우고 싶은 생각을 적어보세요"
+      >
+
+      <button
+        type="button"
+        onclick="addItem('mind')"
+      >
+        추가
+      </button>
+    </div>
+
+    <div class="history-row">
+      <button
+        type="button"
+        class="history-btn"
+        onclick="openHistoryModal('mind')"
+      >
+        이전 항목 불러오기
+      </button>
+    </div>
+
+  </section>
+
+  <section class="category">
+
+    <div class="cat-head">
+      <div class="cat-title">
+        습관 비움
+      </div>
+
+      <div class="cat-desc">
+        
+      </div>
+    </div>
+
+    <div id="listWrap-behavior"></div>
+
+    <div class="add-row">
+      <input
+        type="text"
+        id="input-behavior"
+        placeholder="비우고 싶은 습관을 적어보세요"
+      >
+
+      <button
+        type="button"
+        onclick="addItem('behavior')"
+      >
+        추가
+      </button>
+    </div>
+
+    <div class="history-row">
+      <button
+        type="button"
+        class="history-btn"
+        onclick="openHistoryModal('behavior')"
+      >
+        이전 항목 불러오기
+      </button>
+    </div>
+
+  </section>
+
+  <section class="gift-section">
+    <div class="gift-head">
+      <div class="gift-title">
+        <span class="gift-title-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 10.5h16v9H4z" />
+            <path d="M3.5 7.5h17v3H3.5z" />
+            <path d="M12 7.5v12" />
+            <path d="M12 7.5c-1.8 0-4.2-.4-4.2-2.1 0-1.1.9-1.9 2-1.9 1.6 0 2.2 1.7 2.2 4z" />
+            <path d="M12 7.5c1.8 0 4.2-.4 4.2-2.1 0-1.1-.9-1.9-2-1.9-1.6 0-2.2 1.7-2.2 4z" />
+          </svg>
+        </span>
+        <span>나를 위한 선물</span>
+      </div>
+
+      <button
+        type="button"
+        class="gift-add-btn"
+        id="giftAddBtn"
+      >
+        선물 추가
+      </button>
+    </div>
+
+    <div
+      class="gift-list"
+      id="giftList"
+    ></div>
+  </section>
+
+  <p class="empty-note">
+    기록은 이 브라우저에 자동 저장됩니다.
+  </p>
+
+</div>
+
+<!-- 날짜 이동 모달 -->
+
+<div
+  class="modal-backdrop"
+  id="dateModal"
+  aria-hidden="true"
+>
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dateModalTitle"
+  >
+
+    <div class="modal-head">
+      <div
+        class="modal-title"
+        id="dateModalTitle"
+      >
+        날짜 이동
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        data-close-modal="dateModal"
+        aria-label="닫기"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <p class="modal-desc">
+        확인하고 싶은 날짜를 선택해 주세요.
+      </p>
+
+      <input
+        type="date"
+        id="datePicker"
+        class="date-input"
+        aria-label="이동할 날짜 선택"
+      >
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          data-close-modal="dateModal"
+        >
+          취소
+        </button>
+
+        <button
+          type="button"
+          class="confirm-btn"
+          id="dateConfirmBtn"
+        >
+          이동
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- 이전 항목 불러오기 모달 -->
+
+<div
+  class="modal-backdrop"
+  id="historyModal"
+  aria-hidden="true"
+>
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="historyModalTitle"
+  >
+
+    <div class="modal-head">
+      <div
+        class="modal-title"
+        id="historyModalTitle"
+      >
+        이전 항목 불러오기
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        data-close-modal="historyModal"
+        aria-label="닫기"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <p class="modal-desc">
+        현재 날짜에 다시 사용할 항목을 선택해 주세요.
+      </p>
+
+      <div
+        class="selection-tools"
+        id="selectionTools"
+      >
+        <button
+          type="button"
+          id="selectAllBtn"
+        >
+          전체 선택
+        </button>
+
+        <button
+          type="button"
+          id="clearSelectionBtn"
+        >
+          선택 해제
+        </button>
+      </div>
+
+      <div
+        class="history-list"
+        id="historyList"
+      ></div>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          data-close-modal="historyModal"
+        >
+          취소
+        </button>
+
+        <button
+          type="button"
+          class="confirm-btn"
+          id="historyImportBtn"
+        >
+          불러오기
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- 선물 추가 모달 -->
+
+<div
+  class="modal-backdrop"
+  id="giftModal"
+  aria-hidden="true"
+>
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="giftModalTitle"
+  >
+
+    <div class="modal-head">
+      <div
+        class="modal-title"
+        id="giftModalTitle"
+      >
+        선물 추가
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        data-close-modal="giftModal"
+        aria-label="닫기"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <input
+        type="text"
+        id="giftNameInput"
+        class="gift-input"
+        maxlength="60"
+        placeholder="선물 이름"
+      >
+
+      <input
+        type="number"
+        id="giftPointInput"
+        class="gift-input"
+        min="1"
+        step="1"
+        inputmode="numeric"
+        placeholder="필요한 포인트"
+      >
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          data-close-modal="giftModal"
+        >
+          취소
+        </button>
+
+        <button
+          type="button"
+          class="confirm-btn"
+          id="giftSaveBtn"
+        >
+          저장
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- 공통 확인 모달 -->
+<div
+  class="modal-backdrop"
+  id="actionModal"
+  aria-hidden="true"
+>
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="actionModalTitle"
+  >
+    <div class="modal-head">
+      <div
+        class="modal-title"
+        id="actionModalTitle"
+      >
+        확인
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="actionModalClose"
+        aria-label="닫기"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p
+        class="action-message"
+        id="actionModalMessage"
+      ></p>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          id="actionCancelBtn"
+        >
+          취소
+        </button>
+
+        <button
+          type="button"
+          class="confirm-btn"
+          id="actionConfirmBtn"
+        >
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  "mind",
+  "behavior"
+];
+
+let items = {
+  mind: [],
+  behavior: []
+};
+
+let currentCounts = {
+  mind: {},
+  behavior: {}
+};
+
+let gifts = [];
+let totalPoints = 0;
+
+let todayKey = "";
+let selectedDate = new Date();
+let selectedKey = "";
+let activeHistoryCategory = "";
+let pendingAction = null;
+
+function pad(number){
+  return String(number).padStart(2, "0");
+}
+
+function dateKey(date){
+  return [
+    date.getFullYear(),
+    pad(date.getMonth() + 1),
+    pad(date.getDate())
+  ].join("-");
+}
+
+function parseDateKey(key){
+  const [year, month, day] = key
+    .split("-")
+    .map(Number);
+
+  return new Date(
+    year,
+    month - 1,
+    day
+  );
+}
+
+function uid(){
+  return (
+    Date.now().toString(36) +
+    Math.random().toString(36).slice(2, 7)
+  );
+}
+
+async function storageGet(key){
+  try{
+    if(
+      window.storage &&
+      typeof window.storage.get === "function"
+    ){
+      const result = await window.storage.get(
+        key,
+        false
+      );
+
+      return result &&
+        typeof result.value === "string"
+        ? result.value
+        : null;
+    }
+
+    return localStorage.getItem(key);
+
+  }catch(error){
+    console.error(
+      "저장 데이터 불러오기 실패:",
+      key,
+      error
+    );
+
+    try{
+      return localStorage.getItem(key);
+    }catch(localError){
+      return null;
+    }
+  }
+}
+
+async function storageSet(key, value){
+  try{
+    if(
+      window.storage &&
+      typeof window.storage.set === "function"
+    ){
+      await window.storage.set(
+        key,
+        value,
+        false
+      );
+
+      return;
+    }
+
+    localStorage.setItem(key, value);
+
+  }catch(error){
+    console.error(
+      "데이터 저장 실패:",
+      key,
+      error
+    );
+
+    try{
+      localStorage.setItem(key, value);
+    }catch(localError){
+      console.error(
+        "localStorage 저장 실패:",
+        localError
+      );
+    }
+  }
+}
+
+async function loadItemsFor(category, key){
+  const raw = await storageGet(
+    `items:${category}:${key}`
+  );
+
+  if(raw){
+    try{
+      const parsed = JSON.parse(raw);
+
+      return Array.isArray(parsed)
+        ? parsed
+        : [];
+
+    }catch(error){
+      return [];
+    }
+  }
+
+  if(key === todayKey){
+    const legacy = await storageGet(
+      `items:${category}`
+    );
+
+    if(legacy){
+      try{
+        const migratedItems =
+          JSON.parse(legacy);
+
+        if(Array.isArray(migratedItems)){
+          await storageSet(
+            `items:${category}:${key}`,
+            JSON.stringify(migratedItems)
+          );
+
+          await addTextsToHistory(
+            category,
+            migratedItems.map(item => item.text)
+          );
+
+          return migratedItems;
+        }
+
+      }catch(error){
+        return [];
+      }
+    }
+  }
+
+  return [];
+}
+
+async function saveItems(category){
+  await storageSet(
+    `items:${category}:${selectedKey}`,
+    JSON.stringify(items[category])
+  );
+}
+
+async function loadCountsFor(category, key){
+  const raw = await storageGet(
+    `emptyCounts:${category}:${key}`
+  );
+
+  if(raw){
+    try{
+      const parsed = JSON.parse(raw);
+
+      return parsed &&
+        typeof parsed === "object"
+        ? parsed
+        : {};
+
+    }catch(error){
+      return {};
+    }
+  }
+
+  /*
+    이전 버전의 동그라미 체크 기록이 있다면
+    해당 날짜의 횟수로 한 번 변환합니다.
+  */
+  const legacyRaw = await storageGet(
+    `checks:${category}:${key}`
+  );
+
+  if(!legacyRaw){
+    return {};
+  }
+
+  try{
+    const legacyChecks =
+      JSON.parse(legacyRaw);
+
+    const converted = {};
+
+    Object.entries(
+      legacyChecks || {}
+    ).forEach(([id, marks]) => {
+      if(Array.isArray(marks)){
+        converted[id] =
+          marks.filter(Boolean).length;
+      }
+    });
+
+    await storageSet(
+      `emptyCounts:${category}:${key}`,
+      JSON.stringify(converted)
+    );
+
+    return converted;
+
+  }catch(error){
+    return {};
+  }
+}
+
+async function saveCurrentCounts(category){
+  await storageSet(
+    `emptyCounts:${category}:${selectedKey}`,
+    JSON.stringify(
+      currentCounts[category]
+    )
+  );
+}
+
+async function loadTotalPoints(){
+  const raw = await storageGet(
+    "emptying:totalPoints"
+  );
+
+  if(raw === null){
+    return 0;
+  }
+
+  const parsed = Number(raw);
+
+  return Number.isFinite(parsed) &&
+    parsed >= 0
+      ? Math.floor(parsed)
+      : 0;
+}
+
+async function saveTotalPoints(){
+  await storageSet(
+    "emptying:totalPoints",
+    String(totalPoints)
+  );
+}
+
+async function loadGifts(){
+  const raw = await storageGet(
+    "emptying:gifts"
+  );
+
+  if(!raw){
+    return [];
+  }
+
+  try{
+    const parsed = JSON.parse(raw);
+
+    return Array.isArray(parsed)
+      ? parsed
+      : [];
+
+  }catch(error){
+    return [];
+  }
+}
+
+async function saveGifts(){
+  await storageSet(
+    "emptying:gifts",
+    JSON.stringify(gifts)
+  );
+}
+
+async function getHistory(category){
+  const raw = await storageGet(
+    `history:${category}`
+  );
+
+  if(!raw){
+    return [];
+  }
+
+  try{
+    const parsed = JSON.parse(raw);
+
+    return Array.isArray(parsed)
+      ? parsed
+      : [];
+
+  }catch(error){
+    return [];
+  }
+}
+
+async function saveHistory(category, history){
+  await storageSet(
+    `history:${category}`,
+    JSON.stringify(history)
+  );
+}
+
+
+async function getDeletedHistory(category){
+  const raw = await storageGet(
+    `historyDeleted:${category}`
+  );
+
+  if(!raw){
+    return [];
+  }
+
+  try{
+    const parsed = JSON.parse(raw);
+
+    return Array.isArray(parsed)
+      ? parsed
+      : [];
+
+  }catch(error){
+    return [];
+  }
+}
+
+async function saveDeletedHistory(category, history){
+  await storageSet(
+    `historyDeleted:${category}`,
+    JSON.stringify(history)
+  );
+}
+
+async function addTextsToHistory(category, texts){
+  const history = await getHistory(category);
+  const deletedHistory = await getDeletedHistory(category);
+
+  const normalizedHistory =
+    history.map(text => text.trim());
+
+  const normalizedDeleted =
+    deletedHistory.map(text => text.trim());
+
+  texts.forEach(text => {
+    const cleanText =
+      String(text || "").trim();
+
+    if(
+      cleanText &&
+      !normalizedHistory.includes(cleanText) &&
+      !normalizedDeleted.includes(cleanText)
+    ){
+      history.push(cleanText);
+      normalizedHistory.push(cleanText);
+    }
+  });
+
+  await saveHistory(category, history);
+}
+
+async function collectLocalStorageHistory(category){
+  const texts = [];
+
+  try{
+    for(
+      let index = 0;
+      index < localStorage.length;
+      index++
+    ){
+      const key = localStorage.key(index);
+
+      if(
+        !key ||
+        !key.startsWith(`items:${category}:`)
+      ){
+        continue;
+      }
+
+      const raw = localStorage.getItem(key);
+
+      if(!raw){
+        continue;
+      }
+
+      try{
+        const storedItems = JSON.parse(raw);
+
+        if(Array.isArray(storedItems)){
+          storedItems.forEach(item => {
+            if(item && item.text){
+              texts.push(item.text);
+            }
+          });
+        }
+
+      }catch(error){
+        console.warn(
+          "이전 항목 확인 실패:",
+          key
+        );
+      }
+    }
+
+  }catch(error){
+    console.warn(
+      "이전 항목 검색 실패:",
+      error
+    );
+  }
+
+  if(texts.length > 0){
+    await addTextsToHistory(
+      category,
+      texts
+    );
+  }
+}
+
+function getCountFor(category, id){
+  const value =
+    Number(currentCounts[category][id]);
+
+  if(
+    !Number.isFinite(value) ||
+    value < 0
+  ){
+    currentCounts[category][id] = 0;
+  }
+
+  return currentCounts[category][id] || 0;
+}
+
+function escapeHtml(text){
+  const div =
+    document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+}
+
+function renderDateBar(){
+  const options = {
+    month: "long",
+    day: "numeric",
+    weekday: "long"
+  };
+
+  document
+    .getElementById("dateLabel")
+    .textContent =
+      selectedDate.toLocaleDateString(
+        "ko-KR",
+        options
+      );
+
+  const isToday =
+    selectedKey === todayKey;
+
+  document
+    .getElementById("jumpToday")
+    .style.display =
+      isToday ? "none" : "inline-block";
+
+  document
+    .getElementById("nextDay")
+    .disabled = isToday;
+}
+
+function renderPoints(){
+  document
+    .getElementById("totalPoints")
+    .textContent = totalPoints;
+}
+
+function showPointAnimation(){
+  const pop =
+    document.getElementById("pointPop");
+
+  pop.classList.remove("show");
+
+  void pop.offsetWidth;
+
+  pop.classList.add("show");
+}
+
+function renderList(category){
+  const wrap = document.getElementById(
+    `listWrap-${category}`
+  );
+
+  wrap.innerHTML = "";
+
+  if(items[category].length === 0){
+    wrap.innerHTML = `
+      <div class="empty-list-msg">
+        아직 등록된 항목이 없어요.
+      </div>
+    `;
+
+    return;
+  }
+
+  const list =
+    document.createElement("div");
+
+  list.className = "item-list";
+
+  items[category].forEach(item => {
+    const count = getCountFor(
+      category,
+      item.id
+    );
+
+    const row =
+      document.createElement("div");
+
+    row.className = "item";
+    row.dataset.rowId = item.id;
+
+    /*
+      비운 횟수가 늘어날수록 글씨가 조금씩 옅어집니다.
+      완전히 사라지지는 않도록 최소 투명도를 남겨둡니다.
+    */
+    const textOpacity = Math.max(
+      0.28,
+      1 - count * 0.12
+    );
+
+    const textBlur = Math.min(
+      1.1,
+      count * 0.1
+    );
+
+    row.innerHTML = `
+      <div
+        class="item-text"
+        style="opacity:${textOpacity}; filter:blur(${textBlur}px);"
+      >
+        ${escapeHtml(item.text)}
+      </div>
+
+      <button
+        type="button"
+        class="empty-btn"
+        data-empty="${item.id}"
+      >
+        비우기
+      </button>
+
+      <div class="item-sub-actions">
+        <button
+          type="button"
+          class="undo-btn"
+          data-undo="${item.id}"
+          title="횟수 되돌리기"
+          ${count > 0 ? "" : "disabled"}
+        >
+          ↶
+        </button>
+
+        <div class="item-count">
+          ${count}회
+        </div>
+
+        <button
+          type="button"
+          class="del-btn"
+          data-del="${item.id}"
+          title="삭제"
+        >
+          ✕
+        </button>
+      </div>
+    `;
+
+    list.appendChild(row);
+  });
+
+  wrap.appendChild(list);
+
+  wrap
+    .querySelectorAll(".empty-btn")
+    .forEach(button => {
+      button.addEventListener(
+        "click",
+        () => emptyItem(
+          category,
+          button.dataset.empty,
+          button
+        )
+      );
+    });
+
+  wrap
+    .querySelectorAll(".undo-btn")
+    .forEach(button => {
+      button.addEventListener(
+        "click",
+        () => undoEmpty(
+          category,
+          button.dataset.undo
+        )
+      );
+    });
+
+  wrap
+    .querySelectorAll(".del-btn")
+    .forEach(button => {
+      button.addEventListener(
+        "click",
+        () => deleteItem(
+          category,
+          button.dataset.del
+        )
+      );
+    });
+}
+
+
+function updateGiftListScrollHeight(){
+  const wrap = document.getElementById("giftList");
+
+  if(!wrap){
+    return;
+  }
+
+  const cards = [
+    ...wrap.querySelectorAll(".gift-item")
+  ];
+
+  wrap.classList.remove("is-scrollable");
+  wrap.style.maxHeight = "none";
+
+  /*
+    선물이 5개 이하라면 스크롤 없이 모두 표시합니다.
+    6개 이상부터는 첫 5개 카드의 실제 높이를 합산해
+    다섯 번째 카드까지 온전히 보이도록 합니다.
+  */
+  if(cards.length <= 5){
+    return;
+  }
+
+  const firstFive = cards.slice(0, 5);
+
+  const totalHeight = firstFive.reduce(
+    (sum, card) => sum + card.offsetHeight,
+    0
+  );
+
+  const gap = 9;
+  const visibleHeight =
+    totalHeight + gap * (firstFive.length - 1);
+
+  wrap.style.maxHeight =
+    `${Math.ceil(visibleHeight)}px`;
+
+  wrap.classList.add("is-scrollable");
+}
+
+function renderGifts(){
+  const wrap =
+    document.getElementById("giftList");
+
+  wrap.innerHTML = "";
+
+  if(gifts.length === 0){
+    const empty =
+      document.createElement("div");
+
+    empty.className = "gift-empty";
+    empty.textContent =
+      "등록된 선물이 없어요.";
+
+    wrap.appendChild(empty);
+    wrap.classList.remove("is-scrollable");
+    wrap.style.maxHeight = "none";
+    return;
+  }
+
+  const sortedGifts = gifts
+    .slice()
+    .sort((a, b) => {
+      const aClaimed = a.claimed === true;
+      const bClaimed = b.claimed === true;
+
+      /*
+        아직 받지 않은 선물은 위쪽에 유지합니다.
+        받은 선물은 아래쪽으로 보내고,
+        받은 선물끼리는 최근에 받은 순서로 정렬합니다.
+      */
+      if(aClaimed !== bClaimed){
+        return aClaimed ? 1 : -1;
+      }
+
+      if(aClaimed && bClaimed){
+        const aTime = a.claimedAt
+          ? new Date(a.claimedAt).getTime()
+          : 0;
+
+        const bTime = b.claimedAt
+          ? new Date(b.claimedAt).getTime()
+          : 0;
+
+        return bTime - aTime;
+      }
+
+      /*
+        아직 받지 않은 선물끼리는
+        사용자가 추가한 기존 순서를 유지합니다.
+      */
+      return gifts.indexOf(a) - gifts.indexOf(b);
+    });
+
+  sortedGifts.forEach(gift => {
+    const cost =
+      Math.max(
+        1,
+        Math.floor(Number(gift.points) || 1)
+      );
+
+    const claimed =
+      gift.claimed === true;
+
+    const unlocked =
+      !claimed && totalPoints >= cost;
+
+    const row =
+      document.createElement("div");
+
+    row.className = [
+      "gift-item",
+      unlocked ? "unlocked" : "",
+      claimed ? "claimed" : ""
+    ].filter(Boolean).join(" ");
+
+    const name =
+      document.createElement("div");
+
+    name.className = "gift-name";
+    name.textContent = gift.name;
+
+    const costLabel =
+      document.createElement("div");
+
+    costLabel.className = "gift-cost";
+    costLabel.textContent = `${cost} P`;
+
+    const actions =
+      document.createElement("div");
+
+    actions.className = "gift-actions";
+
+    const claimButton =
+      document.createElement("button");
+
+    claimButton.type = "button";
+    claimButton.className = claimed
+      ? "gift-claim-btn is-claimed"
+      : `gift-claim-btn ${unlocked ? "is-unlocked" : "is-locked"}`;
+
+    claimButton.innerHTML = claimed
+      ? `<span class="gift-btn-icon" aria-hidden="true">✓</span><span class="gift-btn-text">받은 선물</span>`
+      : `<span class="gift-btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 10.5h14v8H5z" />
+          <path d="M4.5 7.5h15v3H4.5z" />
+          <path d="M12 7.5v11" />
+          <path d="M12 7.5c-1.6 0-3.7-.4-3.7-1.9 0-.9.8-1.6 1.7-1.6 1.4 0 2 1.5 2 3.5z" />
+          <path d="M12 7.5c1.6 0 3.7-.4 3.7-1.9 0-.9-.8-1.6-1.7-1.6-1.4 0-2 1.5-2 3.5z" />
+        </svg>
+      </span><span class="gift-btn-text">선물 받기</span>`;
+
+    if(claimed){
+      claimButton.disabled = true;
+      claimButton.setAttribute(
+        "aria-label",
+        "이미 받은 선물"
+      );
+    }else{
+      claimButton.dataset.giftClaim = gift.id;
+    }
+
+    const deleteButton =
+      document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.className =
+      "gift-delete-btn";
+    deleteButton.textContent =
+      "삭제";
+
+    deleteButton.dataset.giftDelete = gift.id;
+
+    actions.appendChild(claimButton);
+    actions.appendChild(deleteButton);
+
+    row.appendChild(name);
+    row.appendChild(costLabel);
+
+    if(claimed){
+      const claimedDate =
+        document.createElement("div");
+
+      claimedDate.className =
+        "gift-claimed-date";
+
+      const claimedAt =
+        gift.claimedAt
+          ? new Date(gift.claimedAt)
+          : null;
+
+      const validClaimedDate =
+        claimedAt &&
+        !Number.isNaN(claimedAt.getTime());
+
+      claimedDate.textContent =
+        validClaimedDate
+          ? `${claimedAt.toLocaleDateString("ko-KR")}에 나에게 선물했어요 ✓`
+          : "나에게 선물했어요 ✓";
+
+      row.appendChild(claimedDate);
+    }
+
+    row.appendChild(actions);
+
+    wrap.appendChild(row);
+  });
+
+  requestAnimationFrame(
+    updateGiftListScrollHeight
+  );
+}
+
+
+function createEmptyParticles(row, button){
+  if(!row || !button){
+    return;
+  }
+
+  const rowRect = row.getBoundingClientRect();
+  const buttonRect = button.getBoundingClientRect();
+
+  const originX =
+    buttonRect.left - rowRect.left +
+    buttonRect.width / 2;
+
+  const originY =
+    buttonRect.top - rowRect.top +
+    buttonRect.height / 2;
+
+  const directions = [
+    [-20, -24],
+    [-9, -31],
+    [8, -28],
+    [22, -18],
+    [-24, -7],
+    [24, -4]
+  ];
+
+  directions.forEach(([dx, dy], index) => {
+    const particle =
+      document.createElement("span");
+
+    particle.className =
+      "empty-particle";
+
+    particle.style.left =
+      `${originX}px`;
+
+    particle.style.top =
+      `${originY}px`;
+
+    particle.style.setProperty(
+      "--dx",
+      `${dx}px`
+    );
+
+    particle.style.setProperty(
+      "--dy",
+      `${dy}px`
+    );
+
+    particle.style.animationDelay =
+      `${index * 0.025}s`;
+
+    row.appendChild(particle);
+
+    setTimeout(
+      () => particle.remove(),
+      900
+    );
+  });
+}
+
+async function emptyItem(
+  category,
+  id,
+  button
+){
+  if(button.disabled){
+    return;
+  }
+
+  button.disabled = true;
+
+  currentCounts[category][id] =
+    getCountFor(category, id) + 1;
+
+  totalPoints += 1;
+
+  await Promise.all([
+    saveCurrentCounts(category),
+    saveTotalPoints()
+  ]);
+
+  if(
+    navigator.vibrate &&
+    typeof navigator.vibrate === "function"
+  ){
+    navigator.vibrate(15);
+  }
+
+  const row = button.closest(".item");
+
+  if(row){
+    row.classList.remove("emptying");
+    void row.offsetWidth;
+
+    createEmptyParticles(
+      row,
+      button
+    );
+
+    row.classList.add("emptying");
+  }
+
+  renderPoints();
+  renderGifts();
+  showPointAnimation();
+
+  setTimeout(
+    () => renderList(category),
+    760
+  );
+}
+
+
+async function undoEmpty(category, id){
+  const current = getCountFor(category, id);
+
+  if(current <= 0 || totalPoints <= 0){
+    return;
+  }
+
+  currentCounts[category][id] = current - 1;
+  totalPoints -= 1;
+
+  await Promise.all([
+    saveCurrentCounts(category),
+    saveTotalPoints()
+  ]);
+
+  renderPoints();
+  renderGifts();
+  renderList(category);
+}
+
+async function addItem(category){
+  const input = document.getElementById(
+    `input-${category}`
+  );
+
+  const text = input.value.trim();
+
+  if(!text){
+    return;
+  }
+
+  const alreadyExists =
+    items[category].some(
+      item => item.text.trim() === text
+    );
+
+  if(alreadyExists){
+    input.value = "";
+    return;
+  }
+
+  const id = uid();
+
+  items[category].push({
+    id,
+    text
+  });
+
+  currentCounts[category][id] = 0;
+
+  input.value = "";
+
+  await saveItems(category);
+  await saveCurrentCounts(category);
+  await addTextsToHistory(
+    category,
+    [text]
+  );
+
+  renderList(category);
+}
+
+function deleteItem(category, id){
+  const item =
+    items[category].find(
+      currentItem => currentItem.id === id
+    );
+
+  if(!item){
+    return;
+  }
+
+  const count =
+    getCountFor(category, id);
+
+  const pointMessage =
+    count > 0
+      ? `
+이 항목에서 쌓인 ${count}포인트도 함께 사라집니다.`
+      : "";
+
+  openActionModal({
+    title: "비움 항목 삭제",
+    message:
+      `“${item.text}” 항목을 삭제할까요?${pointMessage}`,
+    confirmText: "삭제",
+    action: async () => {
+      items[category] =
+        items[category].filter(
+          currentItem => currentItem.id !== id
+        );
+
+      delete currentCounts[category][id];
+
+      totalPoints = Math.max(
+        0,
+        totalPoints - count
+      );
+
+      await Promise.all([
+        saveItems(category),
+        saveCurrentCounts(category),
+        saveTotalPoints()
+      ]);
+
+      renderList(category);
+      renderPoints();
+      renderGifts();
+    }
+  });
+}
+
+function openGiftModal(){
+  document
+    .getElementById("giftNameInput")
+    .value = "";
+
+  document
+    .getElementById("giftPointInput")
+    .value = "";
+
+  openModal("giftModal");
+
+  setTimeout(() => {
+    document
+      .getElementById("giftNameInput")
+      .focus();
+  }, 50);
+}
+
+async function saveGift(){
+  const nameInput =
+    document.getElementById(
+      "giftNameInput"
+    );
+
+  const pointInput =
+    document.getElementById(
+      "giftPointInput"
+    );
+
+  const name =
+    nameInput.value.trim();
+
+  const points =
+    Math.floor(Number(pointInput.value));
+
+  if(
+    !name ||
+    !Number.isFinite(points) ||
+    points < 1
+  ){
+    return;
+  }
+
+  gifts.push({
+    id: uid(),
+    name,
+    points
+  });
+
+  await saveGifts();
+
+  closeModal("giftModal");
+  renderGifts();
+}
+
+function openActionModal({
+  title = "확인",
+  message = "",
+  confirmText = "확인",
+  action = null
+}){
+  pendingAction =
+    typeof action === "function"
+      ? action
+      : null;
+
+  document
+    .getElementById("actionModalTitle")
+    .textContent = title;
+
+  document
+    .getElementById("actionModalMessage")
+    .textContent = message;
+
+  document
+    .getElementById("actionConfirmBtn")
+    .textContent = confirmText;
+
+  openModal("actionModal");
+}
+
+function closeActionModal(){
+  pendingAction = null;
+  closeModal("actionModal");
+}
+
+function resetTotalPoints(){
+  openActionModal({
+    title: "포인트 초기화",
+    message: "전체 비움 포인트가 0이 됩니다.",
+    confirmText: "초기화",
+    action: async () => {
+      totalPoints = 0;
+
+      await saveTotalPoints();
+
+      renderPoints();
+      renderGifts();
+    }
+  });
+}
+
+function claimGift(id){
+  const gift =
+    gifts.find(item => item.id === id);
+
+  if(!gift){
+    openActionModal({
+      title: "안내",
+      message: "선물 정보를 찾을 수 없어요.",
+      confirmText: "확인",
+      action: () => {}
+    });
+    return;
+  }
+
+  if(gift.claimed === true){
+    openActionModal({
+      title: "이미 받은 선물",
+      message: `“${gift.name}”은 이미 나에게 선물했어요.`,
+      confirmText: "확인",
+      action: () => {}
+    });
+    return;
+  }
+
+  const cost =
+    Math.max(
+      1,
+      Math.floor(Number(gift.points) || 1)
+    );
+
+  if(totalPoints < cost){
+    const needed = cost - totalPoints;
+
+    openActionModal({
+      title: "포인트 부족",
+      message:
+        `포인트가 부족해요.
+${needed}포인트가 더 필요합니다.`,
+      confirmText: "확인",
+      action: () => {}
+    });
+    return;
+  }
+
+  openActionModal({
+    title: "나를 위한 선물",
+    message:
+      `나를 위한 선물을 줄까요?
+${cost}포인트가 차감됩니다.`,
+    confirmText: "선물 받기",
+    action: async () => {
+      totalPoints = Math.max(
+        0,
+        totalPoints - cost
+      );
+
+      gift.claimed = true;
+      gift.claimedAt = new Date().toISOString();
+
+      await Promise.all([
+        saveTotalPoints(),
+        saveGifts()
+      ]);
+
+      if(
+        navigator.vibrate &&
+        typeof navigator.vibrate === "function"
+      ){
+        navigator.vibrate([30, 35, 60]);
+      }
+
+      renderPoints();
+      renderGifts();
+
+      openActionModal({
+        title: "선물을 받았어요 ✓",
+        message:
+          `“${gift.name}”\n열심히 비운 나에게 주는 선물이에요.`,
+        confirmText: "확인",
+        action: () => {}
+      });
+    }
+  });
+}
+
+function deleteGift(id){
+  const gift =
+    gifts.find(item => item.id === id);
+
+  if(!gift){
+    return;
+  }
+
+  openActionModal({
+    title: "선물 삭제",
+    message:
+      `“${gift.name}” 선물을 삭제할까요?`,
+    confirmText: "삭제",
+    action: async () => {
+      gifts =
+        gifts.filter(item => item.id !== id);
+
+      await saveGifts();
+      renderGifts();
+    }
+  });
+}
+
+async function goToDate(date){
+  const key = dateKey(date);
+
+  if(key > todayKey){
+    return;
+  }
+
+  selectedDate = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
+
+  selectedKey = key;
+
+  for(const category of CATEGORIES){
+    items[category] =
+      await loadItemsFor(
+        category,
+        selectedKey
+      );
+
+    currentCounts[category] =
+      await loadCountsFor(
+        category,
+        selectedKey
+      );
+
+    await addTextsToHistory(
+      category,
+      items[category].map(item => item.text)
+    );
+  }
+
+  renderDateBar();
+
+  CATEGORIES.forEach(
+    renderList
+  );
+}
+
+function openModal(modalId){
+  const modal =
+    document.getElementById(modalId);
+
+  modal.classList.add("show");
+  modal.setAttribute(
+    "aria-hidden",
+    "false"
+  );
+
+  document.body.classList.add(
+    "modal-open"
+  );
+}
+
+function closeModal(modalId){
+  const modal =
+    document.getElementById(modalId);
+
+  modal.classList.remove("show");
+  modal.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  if(
+    !document.querySelector(
+      ".modal-backdrop.show"
+    )
+  ){
+    document.body.classList.remove(
+      "modal-open"
+    );
+  }
+}
+
+function openDateModal(){
+  const datePicker =
+    document.getElementById("datePicker");
+
+  datePicker.value = selectedKey;
+  datePicker.max = todayKey;
+
+  openModal("dateModal");
+}
+
+async function confirmDateMove(){
+  const value =
+    document.getElementById(
+      "datePicker"
+    ).value;
+
+  if(!value){
+    return;
+  }
+
+  const chosenDate =
+    parseDateKey(value);
+
+  if(dateKey(chosenDate) > todayKey){
+    return;
+  }
+
+  closeModal("dateModal");
+
+  await goToDate(chosenDate);
+}
+
+async function openHistoryModal(category){
+  activeHistoryCategory = category;
+
+  await collectLocalStorageHistory(
+    category
+  );
+
+  await addTextsToHistory(
+    category,
+    items[category].map(item => item.text)
+  );
+
+  const history =
+    await getHistory(category);
+
+  const currentTexts =
+    items[category].map(
+      item => item.text.trim()
+    );
+
+  const availableHistory =
+    history.filter(
+      text =>
+        text &&
+        !currentTexts.includes(text.trim())
+    );
+
+  const titleText =
+    category === "mind"
+      ? "마음 비움 이전 항목"
+      : "습관 비움 이전 항목";
+
+  document
+    .getElementById("historyModalTitle")
+    .textContent = titleText;
+
+  const historyList =
+    document.getElementById(
+      "historyList"
+    );
+
+  const selectionTools =
+    document.getElementById(
+      "selectionTools"
+    );
+
+  const importButton =
+    document.getElementById(
+      "historyImportBtn"
+    );
+
+  historyList.innerHTML = "";
+
+  if(availableHistory.length === 0){
+    historyList.innerHTML = `
+      <div class="history-empty">
+        불러올 이전 항목이 없어요.
+      </div>
+    `;
+
+    selectionTools.style.display = "none";
+    importButton.disabled = true;
+    importButton.style.opacity = "0.45";
+
+  }else{
+    selectionTools.style.display = "flex";
+    importButton.disabled = false;
+    importButton.style.opacity = "1";
+
+    availableHistory
+      .slice()
+      .reverse()
+      .forEach(text => {
+        const label =
+          document.createElement("label");
+
+        label.className =
+          "history-option";
+
+        label.innerHTML = `
+          <input
+            type="checkbox"
+            class="history-checkbox"
+            value="${escapeHtml(text)}"
+          >
+
+          <span class="history-text">
+            ${escapeHtml(text)}
+          </span>
+
+          <button
+            type="button"
+            class="history-delete-btn"
+            data-history-delete="${escapeHtml(text)}"
+            title="이전 항목 삭제"
+            aria-label="이전 항목 삭제"
+          >
+            ✕
+          </button>
+        `;
+
+        const deleteButton =
+          label.querySelector(
+            ".history-delete-btn"
+          );
+
+        deleteButton.addEventListener(
+          "click",
+          event => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            deleteHistoryItem(text);
+          }
+        );
+
+        historyList.appendChild(label);
+      });
+  }
+
+  openModal("historyModal");
+}
+
+function deleteHistoryItem(text){
+  if(!activeHistoryCategory){
+    return;
+  }
+
+  openActionModal({
+    title: "이전 항목 삭제",
+    message: `“${text}” 항목을 이전 목록에서 삭제할까요?`,
+    confirmText: "삭제",
+    action: async () => {
+      const category = activeHistoryCategory;
+      const history = await getHistory(category);
+      const deletedHistory =
+        await getDeletedHistory(category);
+
+      const cleanText = String(text || "").trim();
+
+      const nextHistory = history.filter(
+        item => String(item || "").trim() !== cleanText
+      );
+
+      if(
+        cleanText &&
+        !deletedHistory.some(
+          item => String(item || "").trim() === cleanText
+        )
+      ){
+        deletedHistory.push(cleanText);
+      }
+
+      await Promise.all([
+        saveHistory(category, nextHistory),
+        saveDeletedHistory(category, deletedHistory)
+      ]);
+
+      await openHistoryModal(category);
+    }
+  });
+}
+
+async function importSelectedHistory(){
+  if(!activeHistoryCategory){
+    return;
+  }
+
+  const checkedBoxes = [
+    ...document.querySelectorAll(
+      ".history-checkbox:checked"
+    )
+  ];
+
+  if(checkedBoxes.length === 0){
+    return;
+  }
+
+  const currentTexts =
+    items[activeHistoryCategory].map(
+      item => item.text.trim()
+    );
+
+  checkedBoxes.forEach(checkbox => {
+    const text =
+      checkbox.value.trim();
+
+    if(
+      !text ||
+      currentTexts.includes(text)
+    ){
+      return;
+    }
+
+    const id = uid();
+
+    items[activeHistoryCategory].push({
+      id,
+      text
+    });
+
+    currentCounts[
+      activeHistoryCategory
+    ][id] = 0;
+
+    currentTexts.push(text);
+  });
+
+  await saveItems(
+    activeHistoryCategory
+  );
+
+  await saveCurrentCounts(
+    activeHistoryCategory
+  );
+
+  renderList(
+    activeHistoryCategory
+  );
+
+  closeModal("historyModal");
+}
+
+function initNavigation(){
+  document.addEventListener(
+    "click",
+    event => {
+      const claimButton =
+        event.target.closest(
+          "[data-gift-claim]"
+        );
+
+      if(claimButton){
+        event.preventDefault();
+        claimGift(
+          claimButton.dataset.giftClaim
+        );
+        return;
+      }
+
+      const giftDeleteButton =
+        event.target.closest(
+          "[data-gift-delete]"
+        );
+
+      if(giftDeleteButton){
+        event.preventDefault();
+        deleteGift(
+          giftDeleteButton.dataset.giftDelete
+        );
+      }
+    },
+    true
+  );
+
+  document
+    .getElementById("actionConfirmBtn")
+    .addEventListener(
+      "click",
+      async () => {
+        const action = pendingAction;
+
+        closeModal("actionModal");
+        pendingAction = null;
+
+        if(action){
+          await action();
+        }
+      }
+    );
+
+  document
+    .getElementById("actionCancelBtn")
+    .addEventListener(
+      "click",
+      closeActionModal
+    );
+
+  document
+    .getElementById("actionModalClose")
+    .addEventListener(
+      "click",
+      closeActionModal
+    );
+  document
+    .getElementById("prevDay")
+    .addEventListener(
+      "click",
+      () => {
+        const date =
+          new Date(selectedDate);
+
+        date.setDate(
+          date.getDate() - 1
+        );
+
+        goToDate(date);
+      }
+    );
+
+  document
+    .getElementById("nextDay")
+    .addEventListener(
+      "click",
+      () => {
+        if(selectedKey === todayKey){
+          return;
+        }
+
+        const date =
+          new Date(selectedDate);
+
+        date.setDate(
+          date.getDate() + 1
+        );
+
+        goToDate(date);
+      }
+    );
+
+  document
+    .getElementById("jumpTodayBtn")
+    .addEventListener(
+      "click",
+      () => goToDate(new Date())
+    );
+
+  document
+    .getElementById("dateMoveBtn")
+    .addEventListener(
+      "click",
+      openDateModal
+    );
+
+  document
+    .getElementById("dateConfirmBtn")
+    .addEventListener(
+      "click",
+      confirmDateMove
+    );
+
+  document
+    .getElementById("datePicker")
+    .addEventListener(
+      "keydown",
+      event => {
+        if(event.key === "Enter"){
+          confirmDateMove();
+        }
+      }
+    );
+
+  document
+    .getElementById("historyImportBtn")
+    .addEventListener(
+      "click",
+      importSelectedHistory
+    );
+
+  document
+    .getElementById("selectAllBtn")
+    .addEventListener(
+      "click",
+      () => {
+        document
+          .querySelectorAll(
+            ".history-checkbox"
+          )
+          .forEach(checkbox => {
+            checkbox.checked = true;
+          });
+      }
+    );
+
+  document
+    .getElementById("clearSelectionBtn")
+    .addEventListener(
+      "click",
+      () => {
+        document
+          .querySelectorAll(
+            ".history-checkbox"
+          )
+          .forEach(checkbox => {
+            checkbox.checked = false;
+          });
+      }
+    );
+
+  document
+    .getElementById("giftAddBtn")
+    .addEventListener(
+      "click",
+      openGiftModal
+    );
+
+  document
+    .getElementById("pointResetBtn")
+    .addEventListener(
+      "click",
+      resetTotalPoints
+    );
+
+
+  document
+    .getElementById("giftSaveBtn")
+    .addEventListener(
+      "click",
+      saveGift
+    );
+
+  document
+    .getElementById("giftNameInput")
+    .addEventListener(
+      "keydown",
+      event => {
+        if(event.key === "Enter"){
+          document
+            .getElementById(
+              "giftPointInput"
+            )
+            .focus();
+        }
+      }
+    );
+
+  document
+    .getElementById("giftPointInput")
+    .addEventListener(
+      "keydown",
+      event => {
+        if(event.key === "Enter"){
+          saveGift();
+        }
+      }
+    );
+
+  document
+    .querySelectorAll(
+      "[data-close-modal]"
+    )
+    .forEach(button => {
+      button.addEventListener(
+        "click",
+        () => {
+          closeModal(
+            button.dataset.closeModal
+          );
+        }
+      );
+    });
+
+  document
+    .querySelectorAll(
+      ".modal-backdrop"
+    )
+    .forEach(backdrop => {
+      backdrop.addEventListener(
+        "click",
+        event => {
+          if(event.target === backdrop){
+            closeModal(backdrop.id);
+          }
+        }
+      );
+    });
+
+  document.addEventListener(
+    "keydown",
+    event => {
+      if(event.key !== "Escape"){
+        return;
+      }
+
+      document
+        .querySelectorAll(
+          ".modal-backdrop.show"
+        )
+        .forEach(modal => {
+          closeModal(modal.id);
+        });
+    }
+  );
+
+  CATEGORIES.forEach(category => {
+    document
+      .getElementById(
+        `input-${category}`
+      )
+      .addEventListener(
+        "keydown",
+        event => {
+          if(event.key === "Enter"){
+            addItem(category);
+          }
+        }
+      );
+  });
+}
+
+async function init(){
+  const now = new Date();
+
+  todayKey = dateKey(now);
+
+  selectedDate = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  selectedKey = todayKey;
+
+  totalPoints =
+    await loadTotalPoints();
+
+  gifts =
+    await loadGifts();
+
+  for(const category of CATEGORIES){
+    await collectLocalStorageHistory(
+      category
+    );
+
+    items[category] =
+      await loadItemsFor(
+        category,
+        selectedKey
+      );
+
+    currentCounts[category] =
+      await loadCountsFor(
+        category,
+        selectedKey
+      );
+
+    await addTextsToHistory(
+      category,
+      items[category].map(
+        item => item.text
+      )
+    );
+  }
+
+  renderDateBar();
+  renderPoints();
+  renderGifts();
+
+  CATEGORIES.forEach(
+    renderList
+  );
+
+  initNavigation();
+}
+
+
+
+init();
+
+window.addEventListener(
+  "resize",
+  () => {
+    requestAnimationFrame(
+      updateGiftListScrollHeight
+    );
+  }
+);
+
+</script>
+
+</body>
+</html>
